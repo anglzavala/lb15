@@ -40,6 +40,7 @@
     .nav-links a { flex: 0 0 auto; color: #46534e; text-decoration: none; font-size: 12px; font-weight: 700; }
     .nav-links a:hover { color: var(--green); }
     .nav-cta { padding: 9px 14px; background: var(--ink); color: white; text-decoration: none; border-radius: 999px; font-size: 12px; font-weight: 750; white-space: nowrap; }
+    .reading-button { border: 1px solid var(--line); background: white; color: var(--ink); padding: 9px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
     main { overflow: hidden; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
     .hero { padding: 74px 0 64px; background: radial-gradient(ellipse at 82% 25%, #e8f4c8 0, transparent 30%), radial-gradient(ellipse at 12% 90%, #e2edff 0, transparent 34%); }
@@ -200,6 +201,30 @@
     .footer-row { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
     footer p { margin: 0; color: #b7c1ba; font-size: 11px; }
     .disclaimer { padding: 12px 14px; margin-top: 18px; background: #f7f8f4; border: 1px solid var(--line); border-radius: 12px; color: #626f68; font-size: 11px; }
+    body.reading-view { background: #f1f3ed; }
+    body.reading-view section { padding: 52px 0; }
+    body.reading-view section:nth-of-type(even) { background: #fafbf8; }
+    body.reading-view .section-head { padding: 18px 20px; background: rgba(255,255,255,.72); border: 1px solid var(--line); border-radius: 18px; margin-bottom: 22px; }
+    body.reading-view .section-head p { display: none; }
+    body.reading-view .concept-grid,
+    body.reading-view .technology-grid,
+    body.reading-view .industry-grid,
+    body.reading-view .ethics-grid,
+    body.reading-view .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    body.reading-view .card,
+    body.reading-view .industry-card { padding: 18px 20px; }
+    body.reading-view .card p { font-size: 12px; line-height: 1.55; }
+    body.reading-view .card .example,
+    body.reading-view .small-note,
+    body.reading-view .timeline { display: none; }
+    body.reading-view .tool-card { min-height: 235px; }
+    body.reading-view .tool-card .tag-row,
+    body.reading-view .tool-card .example { display: none; }
+    body.reading-view .industry-card p:nth-of-type(n+2) { display: none; }
+    body.reading-view .evolution { grid-template-columns: 1fr; }
+    body.reading-view .evolution .card:last-child { display: none; }
+    body.reading-view .lab-grid { gap: 12px; }
+    body.reading-view .callout { margin-top: 10px; }
     .menu-button { display: none; }
     @media (max-width: 900px) {
       .nav-links { gap: 12px; }
@@ -251,6 +276,7 @@
         <a href="#lab">AI lab</a><a href="#agents">Agents</a><a href="#industries">Industries</a>
         <a href="#quiz">Quiz</a><a href="#videos">Videos</a>
       </div>
+      <button type="button" class="reading-button" id="readingToggle" aria-pressed="false" title="Simplify spacing and hide extended examples">Simplify</button>
       <a class="nav-cta" href="#quiz">Test your knowledge ↗</a>
     </nav>
   </header>
@@ -506,6 +532,19 @@
   <footer><div class="wrap footer-row"><a class="brand" href="#home" style="color:white"><span class="brand-mark">✳</span> fieldnotes<span style="color:#b4d97a">AI</span></a><p>Learn openly. Verify carefully. Keep people in the loop. <span style="display:block;margin-top:3px">Single-file educational demo · No tracking or API keys.</span></p></div></footer>
   <script>
     "use strict";
+    const readingToggle = document.getElementById("readingToggle");
+    const savedReadingView = localStorage.getItem("fieldnotes-reading-view") !== "off";
+    document.body.classList.toggle("reading-view", savedReadingView);
+    readingToggle.setAttribute("aria-pressed", String(savedReadingView));
+    readingToggle.textContent = savedReadingView ? "Full view" : "Simplify";
+    readingToggle.addEventListener("click", () => {
+      const enabled = !document.body.classList.contains("reading-view");
+      document.body.classList.toggle("reading-view", enabled);
+      readingToggle.setAttribute("aria-pressed", String(enabled));
+      readingToggle.textContent = enabled ? "Full view" : "Simplify";
+      localStorage.setItem("fieldnotes-reading-view", enabled ? "on" : "off");
+    });
+
     const lessonLibrary = [
       { terms: ["artificial intelligence", "what is ai", " ai ", "traditional programming", "traditional program", "rules", "rule-based", "programming vs"], title: "Artificial intelligence", text: "AI is a broad field for building systems that perform tasks involving capabilities such as perception, language, prediction, or planning. Traditional software follows explicit instructions; machine-learning systems infer patterns from examples. Many useful products combine both. For instance, a map app can use programmed road rules and learned traffic predictions. AI output is a tool—not a substitute for checking important decisions." },
       { terms: ["machine learning", "supervised", "unsupervised", "reinforcement", "classification", "regression", "clustering"], title: "Machine learning", text: "Machine learning finds patterns from data or feedback. Supervised learning uses labeled examples; unsupervised learning looks for structure without labels; reinforcement learning improves actions using reward signals. Classification predicts a category, regression estimates a number, and clustering groups similar items. A fraud team might classify suspicious transactions, while a retailer clusters customers by buying patterns." },
