@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:45,337
+Artificial intelligence is a broad set of techniques for helping computers do\ntasks that often need human judgment, such as recognizing speech, spotting\npatterns, planning routes, or answering questions. AI is not one machine and\nit is not automatically wise. It is software designed for particular tasks,\ntrained or programmed in particular ways. A spam filter, a map that reroutes\naround traffic, and a writing assistant can all use AI, even though they\nbehave very differently. The most useful first question is not "Is it\nintelligent?" but "What task is it designed to do, and how well does it do\nthat task for the people who rely on it?"
+
+2
+00:00:45,337 --> 00:01:34,048
+Machine learning is one approach within AI. Instead of writing every decision\nas a hand-crafted rule, developers give a model examples or feedback so it can\nlearn patterns. In supervised learning, examples come with answers: pictures\nlabeled as cats or dogs can train a classifier. In unsupervised learning,\nthere are no supplied answers; a system may group similar customers or\ndocuments. In reinforcement learning, an agent tries actions and gets rewards\nor penalties. These approaches are suited to different problems, and their\nquality depends on useful data, careful evaluation, and clear goals. A machine\nthat predicts a pattern does not automatically understand the reasons behind\nit.
+
+3
+00:01:34,048 --> 00:02:26,305
+Deep learning is a type of machine learning built with neural networks\ncontaining multiple layers. Each layer transforms information, and training\nadjusts numerical weights to improve performance on examples. Convolutional\nnetworks have been useful in image analysis because they can learn local\nvisual patterns. Recurrent networks process sequences, while transformers use\nattention to connect information across a wider context. Deep learning helped\nadvance speech recognition, image classification, translation, and many\ngenerative tools. It often needs substantial data and computing power, and its\ninternal reasoning can be difficult to interpret. Even an impressive score on\na test set does not guarantee dependable behavior in a new hospital,\nclassroom, or factory.
+
+4
+00:02:26,305 --> 00:03:15,092
+Generative AI creates content such as text, images, music, video, or computer\ncode. A large language model, or LLM, learns patterns in language and\ngenerates text by estimating what token is likely to come next given the\ncontext. That simple-sounding process can support writing, translation,\ncoding, and tutoring, but it does not make every answer true. An image\ngenerator follows a text prompt to create a visual, yet small prompt\nchanges-lighting, style, framing, or detail-can change the result a great\ndeal. Good practice is to treat generated content as a draft: check facts,\nrights, accessibility, and whether it meets the task.
+
+5
+00:03:15,092 --> 00:04:01,386
+Imagine using an AI chat assistant to brainstorm three ways to explain machine\nlearning. Ask for short examples, compare the explanations, then verify each\none with a trusted learning source. Now imagine a programming assistant inside\nan editor. Ask it to draft a small function or test, inspect the proposed\ncode, run the test suite, and revise anything that fails. These are different\ntools for different jobs: one helps with language and ideas, while the other\nworks with code context. Neither should be treated as an authority. Use only\ndata you are permitted to share, keep API secrets out of public pages, and\nstay responsible for the final result.
+
+6
+00:04:01,386 --> 00:04:44,617
+An AI agent is a system that can pursue a goal across several steps. It\nreceives a request, interprets the task, plans what to do, selects a permitted\ntool, acts, observes the result, and evaluates whether it has made progress. A\nresearch assistant might search approved documents and assemble a cited\nsummary. A programming agent might propose a code change and run tests in a\nsafe environment. This extra ability to act is useful, but it also increases\nrisk. Give agents narrow permissions, ask for human approval before important\nactions, log what happened, and make it easy to stop or undo work.
+
+7
+00:04:44,617 --> 00:05:36,685
+AI already supports education, healthcare, manufacturing, finance,\ntransportation, and business. A tutor can provide extra practice; an image\nmodel can help a clinician prioritize a scan; sensor analytics can warn a\ntechnician about a machine. In each case, people need to understand the\nlimits. Data can be biased or private. Models can hallucinate, misclassify, or\nwork less well for some groups. Generated images and text raise questions\nabout copyright and disclosure. Before using AI, ask what problem it solves,\nwho may be harmed, how its performance is measured, what information it sees,\nand who can challenge a mistake. Verify high-stakes claims and keep a\nqualified human accountable.
